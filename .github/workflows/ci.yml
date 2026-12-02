@@ -2,8 +2,9 @@ name: CI
 
 on:
   pull_request:
+    branches: [develop, main]
   push:
-    branches: [ main ]
+    branches: [develop, main]
 
 permissions:
   contents: read
@@ -84,6 +85,18 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - name: Install Javascript dependencies
+        run: |
+          corepack enable
+          corepack install --global yarn@1.22.22
+          yarn --version
+          yarn install --frozen-lockfile
+
       - name: Run tests
         env:
           RAILS_ENV: test
@@ -122,6 +135,18 @@ jobs:
         uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - name: Install Javascript dependencies
+        run: |
+          corepack enable
+          corepack install --global yarn@1.22.22
+          yarn --version
+          yarn install --frozen-lockfile
 
       - name: Run System Tests
         env:
