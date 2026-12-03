@@ -1,0 +1,26 @@
+<% content_for :title, "log_ai" %>
+
+<main class="position-relative min-vh-100 d-flex align-items-center overflow-hidden bg-dark text-white">
+  <%= image_tag "log_ai-top.png",
+      alt: "",
+      class: "position-absolute top-0 start-0 w-100 h-100 object-fit-cover" %>
+
+  <div class="position-absolute top-0 start-0 w-100 h-100 bg-black bg-opacity-50"
+        aria-hidden="true"></div>
+
+  <div class="container position-relative py-5 text-center">
+    <p class="fs-5 fw-semibold mb-3">log_ai</p>
+    <h1 class="display-5 fw-bold mb-3">AIで試したことを自分の言葉で残そう。</h1>
+    <p class="lead mb-0">
+      複数のAIで学んだことや工夫をひとつにまとめ、草カレンダーで日々の積み重ねを振り返れます。
+    </p>
+    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
+      <button type="button" class="btn btn-success px-4" disabled>
+        新規登録
+      </button>
+      <button type="button" class="btn btn-outline-light px-4" disabled>
+        ログイン
+      </button> 
+    </div>
+  </div>
+</main>
