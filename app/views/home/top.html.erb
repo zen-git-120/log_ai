@@ -10,16 +10,18 @@
 
   <div class="container position-relative py-5 text-center">
     <p class="fs-5 fw-semibold mb-3">log_ai</p>
-    <h1 class="display-5 fw-bold mb-3">AIで試したことを自分の言葉で残そう。</h1>
+    <h1 class="display-5 fw-bold mb-3">
+      <%= t(".heading") %>
+    </h1>
     <p class="lead mb-0">
-      複数のAIで学んだことや工夫をひとつにまとめ、草カレンダーで日々の積み重ねを振り返れます。
+      <%= t(".description") %>
     </p>
     <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
       <button type="button" class="btn btn-success px-4" disabled>
-        新規登録
+        <%= t(".sign_up") %>
       </button>
       <button type="button" class="btn btn-outline-light px-4" disabled>
-        ログイン
+        <%= t(".log_in") %>
       </button> 
     </div>
   </div>
