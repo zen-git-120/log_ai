@@ -1,0 +1,28 @@
+<% content_for :title, "log_ai" %>
+
+<main class="position-relative min-vh-100 d-flex align-items-center overflow-hidden bg-dark text-white">
+  <%= image_tag "log_ai-top.png",
+      alt: "",
+      class: "position-absolute top-0 start-0 w-100 h-100 object-fit-cover" %>
+
+  <div class="position-absolute top-0 start-0 w-100 h-100 bg-black bg-opacity-50"
+        aria-hidden="true"></div>
+
+  <div class="container position-relative py-5 text-center">
+    <p class="fs-5 fw-semibold mb-3">log_ai</p>
+    <h1 class="display-5 fw-bold mb-3">
+      <%= t(".heading") %>
+    </h1>
+    <p class="lead mb-0">
+      <%= t(".description") %>
+    </p>
+    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
+      <button type="button" class="btn btn-success px-4" disabled>
+        <%= t(".sign_up") %>
+      </button>
+      <button type="button" class="btn btn-outline-light px-4" disabled>
+        <%= t(".log_in") %>
+      </button> 
+    </div>
+  </div>
+</main>
