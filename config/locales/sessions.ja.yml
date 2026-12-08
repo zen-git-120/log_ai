@@ -1,0 +1,10 @@
+ja:
+  devise:
+    sessions:
+      new:
+        title: "ログイン"
+        remember_me: "ログイン状態を保持する"
+        sign_up: "新規登録"
+    failure:
+      invalid: "メールアドレスまたはパスワードが正しくありません。"
+      not_found_in_database: "メールアドレスまたはパスワードが正しくありません。"

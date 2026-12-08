@@ -17,10 +17,13 @@
       <%= t(".description") %>
     </p>
     <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
-      <%= link_to t(".sign_up"), new_user_registration_path, class: "btn btn-success px-4" %>
-      <button type="button" class="btn btn-outline-light px-4" disabled>
-        <%= t(".log_in") %>
-      </button> 
+      <% if user_signed_in? %>
+        <%= button_to t(".log_out"), destroy_user_session_path,
+              method: :delete, class: "btn btn-outline-light px-4" %>
+      <% else %>
+        <%= link_to t(".sign_up"), new_user_registration_path, class: "btn btn-success px-4" %>
+        <%= link_to t(".log_in"), new_user_session_path, class: "btn btn-outline-light px-4" %>
+      <% end %>
     </div>
   </div>
 </main>
