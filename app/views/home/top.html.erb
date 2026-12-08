@@ -17,9 +17,7 @@
       <%= t(".description") %>
     </p>
     <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
-      <button type="button" class="btn btn-success px-4" disabled>
-        <%= t(".sign_up") %>
-      </button>
+      <%= link_to t(".sign_up"), new_user_registration_path, class: "btn btn-success px-4" %>
       <button type="button" class="btn btn-outline-light px-4" disabled>
         <%= t(".log_in") %>
       </button> 
