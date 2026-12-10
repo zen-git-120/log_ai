@@ -1,9 +1,27 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+ai_names = [
+  "ChatGPT",
+  "Claude",
+  "GitHub Copilot",
+  "Gemini",
+  "NotebookLM",
+  "その他"
+]
+
+purpose_names = [
+  "文書作成・推敲",
+  "調査・情報整理",
+  "学習・理解",
+  "アイデア出し",
+  "コード生成",
+  "エラー解決",
+  "画像・音声・動画",
+  "その他"
+]
+
+ai_names.each do |name|
+  Ai.find_or_create_by!(name: name)
+end
+
+purpose_names.each do |name|
+  Purpose.find_or_create_by!(name: name)
+end

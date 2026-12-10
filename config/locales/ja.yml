@@ -1,4 +1,31 @@
 ja:
+  activerecord:
+    models:
+      record: "記録"
+      ai: "AI"
+      purpose: "用途"
+    attributes:
+      record:
+        user: "ユーザー"
+        body: "本文"
+        used_on: "利用日"
+        ais: "AI"
+        purposes: "用途"
+      ai:
+        name: "AI名"
+      purpose:
+        name: "用途名"
+    errors:
+      models:
+        record:
+          attributes:
+            used_on:
+              in_future: "は今日以前の日付を選んでください"
+              before_account_creation: "はアカウント登録日以降の日付を選んでください"
+            ais:
+              blank: "を１つ以上選んでください"
+            purposes:
+              blank: "を１つ以上選んでください"
   home:
     top:
       heading: "AIで試したことを自分の言葉で残そう。"
