@@ -1,0 +1,19 @@
+<% content_for :title, t(".title") %>
+
+<main class="container d-flex flex-column flex-grow-1 gap-4 py-4">
+  <section class="flex-fill border rounded-3 shadow-sm p-4">
+    <h2 class="fs-5 fw-bold text-success">
+      <%= t(".grass_calendar") %>
+    </h2>
+
+    <%# 草カレンダーはIssue #32で実装 %>
+  </section>
+
+  <section class="flex-fill border rounded-3 shadow-sm p-4">
+    <h2 class="fs-5 fw-bold text-success">
+      <%= t(".recent_records") %>
+    </h2>
+
+    <%# 直近5件の記録は別Issueで実装 %>
+  </section>
+</main>

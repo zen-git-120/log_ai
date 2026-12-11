@@ -1,6 +1,6 @@
 <% content_for :title, "log_ai" %>
 
-<main class="position-relative min-vh-100 d-flex align-items-center overflow-hidden bg-dark text-white">
+<main class="position-relative flex-grow-1 d-flex align-items-center overflow-hidden bg-dark text-white">
   <%= image_tag "log_ai-top.png",
       alt: "",
       class: "position-absolute top-0 start-0 w-100 h-100 object-fit-cover" %>
@@ -10,7 +10,7 @@
 
   <div class="container position-relative py-5 text-center">
     <p class="fs-5 fw-semibold mb-3">log_ai</p>
-    <h1 class="display-5 fw-bold mb-3">
+    <h1 class="display-6 fw-bold mb-3">
       <%= t(".heading") %>
     </h1>
     <p class="lead mb-0">
@@ -18,11 +18,13 @@
     </p>
     <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
       <% if user_signed_in? %>
-        <%= button_to t(".log_out"), destroy_user_session_path,
-              method: :delete, class: "btn btn-outline-light px-4" %>
+        <%= link_to t(".dashboard"), dashboard_path,
+          class: "btn btn-success px-4" %>
       <% else %>
-        <%= link_to t(".sign_up"), new_user_registration_path, class: "btn btn-success px-4" %>
-        <%= link_to t(".log_in"), new_user_session_path, class: "btn btn-outline-light px-4" %>
+        <%= link_to t(".sign_up"), new_user_registration_path,
+          class: "btn btn-success px-4" %>
+        <%= link_to t(".log_in"), new_user_session_path,
+          class: "btn btn-outline-light px-4" %>
       <% end %>
     </div>
   </div>
