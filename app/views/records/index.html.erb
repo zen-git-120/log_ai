@@ -1,0 +1,27 @@
+<% content_for :title, "#{t('.title')} | log_ai" %>
+
+<main class="container py-4">
+  <h1 class="h3 mb-4"><%= t(".title") %></h1>
+
+  <% if @records.empty? %>
+    <div class="text-center">
+      <p><%= t(".empty") %></p>
+      <%= link_to t(".new_record"), new_record_path, class: "btn btn-success" %>
+    </div>
+  <% else %>
+    <ul class="list-unstyled d-grid gap-3">
+      <% @records.each do |record| %>
+        <li class="border rounded-3 p-3">
+          <h2 class="h6"><%= time_tag record.used_on, record.used_on.strftime("%Y/%m/%d") %></h2>
+          <p class="mb-1 text-break"><%= t(".ais", names: record.ais.map(&:name).join("、")) %></p>
+          <p class="mb-2 text-break"><%= t(".purposes", names: record.purposes.map(&:name).join("、")) %></p>
+          <%= simple_format(h(record.body), class: "mb-0 text-break") %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+  <div class="mt-4 text-center">
+    <%= link_to t(".back_to_dashboard"), dashboard_path,
+          class: "btn btn-outline-secondary" %>
+  </div>
+</main>

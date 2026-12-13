@@ -2,6 +2,13 @@ class RecordsController < ApplicationController
   before_action :authenticate_user!
   before_action :load_choices, only: [ :new, :create ]
 
+  def index
+    @records = current_user.records
+      .includes(:ais, :purposes)
+      .order(used_on: :desc, created_at: :desc, id: :desc)
+      .to_a
+  end
+
   def new
     @record = current_user.records.build(used_on: Time.zone.today)
   end
