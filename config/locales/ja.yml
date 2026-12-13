@@ -6,6 +6,13 @@ ja:
       recent_records: "直近の記録"
       new_record: "記録を作成"
   records:
+    index:
+      title: "記録一覧"
+      empty: "記録がありません。"
+      new_record: "記録を作成"
+      ais: "AI:%{names}"
+      purposes: "用途:%{names}"
+      back_to_dashboard: "ダッシュボードへ戻る"
     new:
       title: "記録を作成"
       submit: "保存する"
@@ -15,6 +22,7 @@ ja:
 
   shared:
     header:
+      records: "記録一覧"
       log_out: "ログアウト"
   activerecord:
     models:
