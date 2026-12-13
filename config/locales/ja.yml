@@ -21,6 +21,7 @@ ja:
       record: "記録"
       ai: "AI"
       purpose: "用途"
+      body: "本文"
     attributes:
       record:
         user: "ユーザー"
@@ -43,6 +44,8 @@ ja:
               blank: "を１つ以上選んでください"
             purposes:
               blank: "を１つ以上選んでください"
+            body: 
+              blank: "を入力してください"
   home:
     top:
       heading: "AIで試したことを自分の言葉で残そう。"
