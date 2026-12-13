@@ -4,6 +4,14 @@ ja:
       title: "ダッシュボード | log_ai"
       grass_calendar: "草カレンダー"
       recent_records: "直近の記録"
+      new_record: "記録を作成"
+  records:
+    new:
+      title: "記録を作成"
+      submit: "保存する"
+      cancel: "キャンセル"
+    create:
+      success: "記録を保存しました。"
 
   shared:
     header:
