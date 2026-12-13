@@ -4,8 +4,10 @@
   <h1 class="h3 mb-4"><%= t(".title") %></h1>
 
   <% if @records.empty? %>
-    <p><%= t(".empty") %></p>
-    <%= link_to t(".new_record"), new_record_path, class: "btn btn-success" %>
+    <div class="text-center">
+      <p><%= t(".empty") %></p>
+      <%= link_to t(".new_record"), new_record_path, class: "btn btn-success" %>
+    </div>
   <% else %>
     <ul class="list-unstyled d-grid gap-3">
       <% @records.each do |record| %>
