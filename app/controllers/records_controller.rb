@@ -9,6 +9,10 @@ class RecordsController < ApplicationController
       .to_a
   end
 
+  def show
+    @record = current_user.records.find(params[:id])
+  end
+
   def new
     @record = current_user.records.build(used_on: Time.zone.today)
   end

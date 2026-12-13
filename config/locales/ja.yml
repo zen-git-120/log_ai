@@ -12,6 +12,11 @@ ja:
       new_record: "記録を作成"
       ais: "AI:%{names}"
       purposes: "用途:%{names}"
+      details: "詳細"
+      back_to_dashboard: "ダッシュボードへ戻る"
+    show:
+      title: "記録詳細"
+      back_to_list: 一覧へ戻る
       back_to_dashboard: "ダッシュボードへ戻る"
     new:
       title: "記録を作成"

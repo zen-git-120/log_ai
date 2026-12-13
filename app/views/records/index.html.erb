@@ -16,6 +16,7 @@
           <p class="mb-1 text-break"><%= t(".ais", names: record.ais.map(&:name).join("、")) %></p>
           <p class="mb-2 text-break"><%= t(".purposes", names: record.purposes.map(&:name).join("、")) %></p>
           <%= simple_format(h(record.body), class: "mb-0 text-break") %>
+          <%= link_to t(".details"), record_path(record), class: "btn btn-sm btn-success mt-2" %>
         </li>
       <% end %>
     </ul>
