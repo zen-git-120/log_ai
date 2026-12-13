@@ -1,6 +1,12 @@
 <% content_for :title, t(".title") %>
 
 <main class="container d-flex flex-column flex-grow-1 gap-4 py-4">
+  <%if notice.present? %>
+    <div class="alert alert-success mb-0" role="status"><%= notice %></div>
+  <% end %>
+  <div class="d-flex justify-content-end">
+    <%= link_to t(".new_record"), new_record_path, class: "btn btn-success" %>
+  </div>
   <section class="flex-fill border rounded-3 shadow-sm p-4">
     <h2 class="fs-5 fw-bold text-success">
       <%= t(".grass_calendar") %>
