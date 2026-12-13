@@ -3,6 +3,10 @@
 <main class="container py-4">
   <h1 class="h3 mb-4"><%= t(".title") %></h1>
 
+  <% if notice.present? %>
+    <div class="alert alert-success mb-3" role="status"><%= notice %></div>
+  <% end %>
+
   <% if @records.empty? %>
     <div class="text-center">
       <p><%= t(".empty") %></p>

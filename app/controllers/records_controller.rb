@@ -1,6 +1,7 @@
 class RecordsController < ApplicationController
   before_action :authenticate_user!
-  before_action :load_choices, only: [ :new, :create ]
+  before_action :set_record, only: [ :show, :edit, :update, :destroy ]
+  before_action :load_choices, only: [ :new, :create, :edit, :update ]
 
   def index
     @records = current_user.records
@@ -10,7 +11,6 @@ class RecordsController < ApplicationController
   end
 
   def show
-    @record = current_user.records.find(params[:id])
   end
 
   def new
@@ -27,7 +27,28 @@ class RecordsController < ApplicationController
     end
   end
 
+  def edit
+  end
+
+  def update
+    if @record.update(record_params)
+      redirect_to record_path(@record), notice: t("records.update.success"), status: :see_other
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
+
+  def destroy
+    @record.destroy!
+    redirect_to records_path, notice: t("records.destroy.success"), status: :see_other
+  end
+
   private
+
+  def set_record
+    @record = current_user.records.find(params[:id])
+  end
+
 
   def load_choices
     @ais = Ai.order(:id)

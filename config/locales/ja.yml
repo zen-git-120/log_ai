@@ -16,7 +16,10 @@ ja:
       back_to_dashboard: "ダッシュボードへ戻る"
     show:
       title: "記録詳細"
-      back_to_list: 一覧へ戻る
+      edit: "編集"
+      delete: "削除"
+      confirm_delete: "この記録を削除しますか？"
+      back_to_list: "一覧へ戻る"
       back_to_dashboard: "ダッシュボードへ戻る"
     new:
       title: "記録を作成"
@@ -24,6 +27,14 @@ ja:
       cancel: "キャンセル"
     create:
       success: "記録を保存しました。"
+    edit:
+      title: "記録を編集"
+      submit: "更新する"
+      cancel: "キャンセル"
+    update:
+      success: "記録を更新しました。"
+    destroy:
+      success: "記録を削除しました"
 
   shared:
     header:
