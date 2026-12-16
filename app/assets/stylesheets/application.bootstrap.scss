@@ -42,3 +42,13 @@
 .dashboard-recent-records {
   min-height: 18rem;
 }
+
+.auth-card {
+  max-width: 28rem;
+
+  .form-control:focus,
+  .form-check-input:focus {
+    border-color: var(--bs-success);
+    box-shadow: 0 0 0 0.2rem rgba(var(--bs-success-rgb), 0.2);
+  }
+}
