@@ -7,15 +7,15 @@
   <div class="d-flex justify-content-end">
     <%= link_to t(".new_record"), new_record_path, class: "btn btn-success" %>
   </div>
-  <section class="flex-fill border rounded-3 shadow-sm p-4">
+  <section class="border rounded-3 shadow-sm p-4">
     <h2 class="fs-5 fw-bold text-success">
       <%= t(".grass_calendar") %>
     </h2>
 
-    <%# 草カレンダーはIssue #32で実装 %>
+    <%= render "activity_calendar", period: @calendar_period, counts: @record_counts_by_day %>
   </section>
 
-  <section class="flex-fill border rounded-3 shadow-sm p-4">
+  <section class="dashboard-resent-records flex-fill border rounded-3 shadow-sm p-4">
     <h2 class="fs-5 fw-bold text-success">
       <%= t(".recent_records") %>
     </h2>

@@ -1,2 +1,44 @@
 @import 'bootstrap/scss/bootstrap';
 @import 'bootstrap-icons/font/bootstrap-icons';
+
+.activity-calendar-grid {
+  display: grid;
+  grid-template-rows: 18px repeat(7, 14px);
+  grid-auto-flow: column;
+  grid-auto-columns: 14px;
+  gap: 4px;
+  width: max-content;
+  grid-template-columns: 24px;
+}
+
+.activity-calendar-cell {
+  width: 14px;
+  height: 14px;
+
+  &[data-level] {
+    border: 1px solid #82958a;
+  }
+
+  &[data-level="0"] {background-color: #c5c9cf; border-color: #9097a1;}
+  &[data-level="1"] { background-color: #afd9bf; }
+  &[data-level="2"] { background-color: #6fbc91; }
+  &[data-level="3"] { background-color: #36845d; }
+  &[data-level="4"] { background-color: #17543a; }
+}
+
+.activity-calendar-weekday {
+  align-self: center;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.activity-calendar-month {
+  align-self: center;
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dashboard-recent-records {
+  min-height: 18rem;
+}
