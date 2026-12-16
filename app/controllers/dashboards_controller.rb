@@ -1,6 +1,6 @@
 class DashboardsController < ApplicationController
   before_action :authenticate_user!
-    def show
+  def show
     today = Time.zone.today
     account_created_on = current_user.created_at.in_time_zone.to_date
     one_year_window_start = today.prev_year.next_day
