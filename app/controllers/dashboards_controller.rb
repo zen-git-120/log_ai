@@ -8,5 +8,10 @@ class DashboardsController < ApplicationController
 
     @calendar_period = one_year_window_start..today
     @record_counts_by_day = current_user.records.count_by_used_on(count_start_on..today)
+    @recent_records = current_user.records
+      .includes(:ais)
+      .order(used_on: :desc, created_at: :desc, id: :desc)
+      .limit(5)
+      .to_a
   end
 end
