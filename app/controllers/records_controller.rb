@@ -6,7 +6,7 @@ class RecordsController < ApplicationController
   def index
     @records = current_user.records
       .includes(:ais, :purposes)
-      .order(used_on: :desc, created_at: :desc, id: :desc)
+      .recent_first
       .to_a
   end
 

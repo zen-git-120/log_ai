@@ -12,14 +12,7 @@
       <span class="activity-calendar-month"><%= "#{month_start.month}月" if month_start %></span>
 
       <% week.each do |day| %>
-        <% if day %>
-          <% count = counts.fetch(day, 0) %>
-          <span class="activity-calendar-cell rounded-1"
-                data-level="<%= [count, 4].min %>"
-                title="<%= "#{day.strftime('%Y/%m/%d')}（記録 #{count}件）" %>"></span>
-        <% else %>
-          <span class="activity-calendar-cell" aria-hidden="true"></span>
-        <% end %>
+        <%= activity_calendar_cell(day, counts.fetch(day, 0)) %>
       <% end %>
     <% end %>
   </div>
