@@ -11,6 +11,10 @@ class Record < ApplicationRecord
   validates :body, :used_on, :ais, :purposes, presence: true
   validate :used_on_within_account_period
 
+  def self.count_by_used_on(period)
+    where(used_on: period).group(:used_on).count
+  end
+
   private
 
   def strip_body
