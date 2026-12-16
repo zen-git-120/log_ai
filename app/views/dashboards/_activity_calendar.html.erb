@@ -1,0 +1,19 @@
+<% days = Array.new(period.begin.wday) + period.to_a %>
+
+<div class="overflow-x-auto">
+  <div class="activity-calendar-grid">
+        <span aria-hidden="true"></span>
+    <% %w[日 月 火 水 木 金 土].each do |weekday| %>
+      <span class="activity-calendar-weekday"><%= weekday %></span>
+    <% end %>
+
+    <% days.each_slice(7) do |week| %>
+      <% month_start = week.find { |day| day && day.day == 1 } %>
+      <span class="activity-calendar-month"><%= "#{month_start.month}月" if month_start %></span>
+
+      <% week.each do |day| %>
+        <%= activity_calendar_cell(day, counts.fetch(day, 0)) %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<% content_for :title, "#{t('.title')} | log_ai" %>
+
+<main class="container py-4">
+  <h1 class="h3 mb-4"><%= t(".title") %></h1>
+
+  <% if notice.present? %>
+    <div class="alert alert-success mb-3" role="status"><%= notice %></div>
+  <% end %>
+
+  <dl class="border rounded-3 p-3">
+    <dt><%= Record.human_attribute_name(:used_on) %></dt>
+    <dd><%= time_tag @record.used_on, @record.used_on.strftime("%Y/%m/%d") %></dd>
+
+    <dt><%= Record.human_attribute_name(:ais) %></dt>
+    <dd><%= @record.ais.map(&:name).join("、") %></dd>
+
+    <dt><%= Record.human_attribute_name(:purposes) %></dt>
+    <dd><%= @record.purposes.map(&:name).join("、") %></dd>
+
+    <dt><%= Record.human_attribute_name(:body) %></dt>
+    <dd class="mb-0 text-break" style="white-space: pre-wrap;"><%= @record.body %></dd>
+  </dl>
+
+  <div class="mt-4 d-flex flex-wrap justify-content-center gap-2">
+    <%= link_to t(".edit"), edit_record_path(@record), class: "btn btn-success" %>
+    <%= button_to t(".delete"), record_path(@record),
+          method: :delete,
+          class: "btn btn-outline-danger",
+          form: { data: { turbo_confirm: t(".confirm_delete") } } %>
+  </div>
+
+  <div class="mt-4 text-center">
+    <%= link_to t(".back_to_list"), records_path, class: "btn btn-outline-secondary" %>
+  </div>
+  <div class="mt-4 text-center">
+    <%= link_to t(".back_to_dashboard"), dashboard_path,
+          class: "btn btn-outline-secondary" %>
+  </div>
+</main>

@@ -1,0 +1,42 @@
+<% content_for :title, t(".title") %>
+
+<main class="container d-flex flex-column flex-grow-1 gap-4 py-4">
+  <%if notice.present? %>
+    <div class="alert alert-success mb-0" role="status"><%= notice %></div>
+  <% end %>
+  <div class="d-flex justify-content-end">
+    <%= link_to t(".new_record"), new_record_path, class: "btn btn-success" %>
+  </div>
+  <section class="border rounded-3 shadow-sm p-4">
+    <h2 class="fs-5 fw-bold text-success">
+      <%= t(".grass_calendar") %>
+    </h2>
+
+    <%= render "activity_calendar", period: @calendar_period, counts: @record_counts_by_day %>
+  </section>
+
+  <section class="dashboard-resent-records flex-fill border rounded-3 shadow-sm p-4">
+    <h2 class="fs-5 fw-bold text-success">
+      <%= t(".recent_records") %>
+    </h2>
+        <% if @recent_records.empty? %>
+      <p class="mb-0"><%= t(".no_recent_records") %></p>
+    <% else %>
+      <ul class="list-unstyled d-grid gap-3 mb-0">
+        <% @recent_records.each do |record| %>
+          <li class="border rounded-3 p-3">
+            <h3 class="h6">
+              <%= time_tag record.used_on, record.used_on.strftime("%Y/%m/%d") %>
+            </h3>
+            <p class="mb-1 text-break">
+              <%= t("records.index.ais", names: record.ais.map(&:name).join("、")) %>
+            </p>
+            <p class="mb-2 text-break"><%= truncate(record.body.squish, length: 100) %></p>
+            <%= link_to t("records.index.details"), record_path(record),
+                  class: "btn btn-sm btn-success" %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+</main>

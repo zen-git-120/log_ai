@@ -1,0 +1,25 @@
+ja:
+  devise:
+    registrations:
+      new:
+        title: "新規登録"
+        minimum_password_length: "%{count}文字以上"
+        log_in: "ログイン"
+  activerecord:
+    attributes:
+      user:
+        name: "ユーザー名"
+        email: "メールアドレス"
+        password: "パスワード"
+        password_confirmation: "パスワード（確認）"
+  errors:
+    messages:
+      blank: "を入力してください"
+      invalid: "の形式が正しくありません"
+      taken: "はすでに登録されています"
+      too_short: "は%{count}文字以上で入力してください"
+      too_long: "は%{count}文字以内で入力してください"
+      confirmation: "が%{attribute}と一致しません"
+      not_saved:
+        one: "入力内容を確認してください（%{count}件）"
+        other: "入力内容を確認してください（%{count}件）"
