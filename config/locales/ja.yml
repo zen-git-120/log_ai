@@ -5,6 +5,7 @@ ja:
       grass_calendar: "草カレンダー"
       recent_records: "直近の記録"
       new_record: "記録を作成"
+      no_recent_records: "直近の記録はありません。"
   records:
     index:
       title: "記録一覧"

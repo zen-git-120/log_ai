@@ -1,6 +1,7 @@
 ja:
   devise:
     sessions:
+      signed_in: "ログインしました。"
       new:
         title: "ログイン"
         remember_me: "ログイン状態を保持する"

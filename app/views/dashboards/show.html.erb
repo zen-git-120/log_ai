@@ -19,7 +19,24 @@
     <h2 class="fs-5 fw-bold text-success">
       <%= t(".recent_records") %>
     </h2>
-
-    <%# 直近5件の記録は別Issueで実装 %>
+        <% if @recent_records.empty? %>
+      <p class="mb-0"><%= t(".no_recent_records") %></p>
+    <% else %>
+      <ul class="list-unstyled d-grid gap-3 mb-0">
+        <% @recent_records.each do |record| %>
+          <li class="border rounded-3 p-3">
+            <h3 class="h6">
+              <%= time_tag record.used_on, record.used_on.strftime("%Y/%m/%d") %>
+            </h3>
+            <p class="mb-1 text-break">
+              <%= t("records.index.ais", names: record.ais.map(&:name).join("、")) %>
+            </p>
+            <p class="mb-2 text-break"><%= truncate(record.body.squish, length: 100) %></p>
+            <%= link_to t("records.index.details"), record_path(record),
+                  class: "btn btn-sm btn-success" %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
   </section>
 </main>
