@@ -6,6 +6,8 @@ class Record < ApplicationRecord
   has_many :ais, through: :record_ais
   has_many :purposes, through: :record_purposes
 
+  scope :recent_first, -> { order(used_on: :desc, created_at: :desc, id: :desc) }
+
   before_validation :strip_body
 
   validates :body, :used_on, :ais, :purposes, presence: true
