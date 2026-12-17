@@ -3,6 +3,8 @@ ja:
     registrations:
       new:
         title: "新規登録"
+        registration_failed: "登録できませんでした。"
+        error_heading: "入力内容を確認してください。"
         minimum_password_length: "%{count}文字以上"
         log_in: "ログイン"
   activerecord:

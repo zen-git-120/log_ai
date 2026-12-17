@@ -5,7 +5,10 @@
     <h1 class="h3 fw-bold text-success mb-4"><%= t(".title") %></h1>
 
     <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-      <%= render "devise/shared/error_messages", resource: resource %>
+      <%= render "devise/shared/error_messages",
+      resource: resource,
+      email_taken_message: t(".registration_failed"),
+      error_heading: t(".error_heading") %>
 
       <div class="mb-3">
         <%= f.label :name, class: "form-label" %>
