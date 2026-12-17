@@ -1,6 +1,7 @@
 ja:
   devise:
     registrations:
+      signed_up: "新規登録が完了しました。"
       new:
         title: "新規登録"
         registration_failed: "登録できませんでした。"
